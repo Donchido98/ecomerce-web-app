@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Create your account</title>
+    <link rel="stylesheet" href="../style/login.css">
+</head>
+<body>
+    <main class="auth-card auth-card--wide">
+        <header class="auth-header">
+            <div class="auth-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <line x1="19" y1="8" x2="19" y2="14"></line>
+                    <line x1="22" y1="11" x2="16" y2="11"></line>
+                </svg>
+            </div>
+            <h1>Create your account</h1>
+            <p>It only takes a minute to get started</p>
+        </header>
+
+        <form action="" method="post" data-validate novalidate>
+            <div class="form-row">
+                <div class="field" style="--i:1">
+                    <div class="input-wrap">
+                        <input type="text" id="first_name" name="first_name" placeholder=" "
+                               autocomplete="given-name" data-label="First name" minlength="2" required>
+                        <label for="first_name">First name</label>
+                    </div>
+                    <small class="field-error" aria-live="polite"></small>
+                </div>
+
+                <div class="field" style="--i:2">
+                    <div class="input-wrap">
+                        <input type="text" id="last_name" name="last_name" placeholder=" "
+                               autocomplete="family-name" data-label="Last name" minlength="2" required>
+                        <label for="last_name">Last name</label>
+                    </div>
+                    <small class="field-error" aria-live="polite"></small>
+                </div>
+            </div>
+
+            <div class="field" style="--i:3">
+                <div class="input-wrap">
+                    <input type="email" id="email" name="email" placeholder=" "
+                           autocomplete="email" data-label="Email address" required>
+                    <label for="email">Email address</label>
+                </div>
+                <small class="field-error" aria-live="polite"></small>
+            </div>
+
+            <div class="field" style="--i:4">
+                <div class="input-wrap">
+                    <input type="tel" id="phone" name="phone" placeholder=" " inputmode="tel"
+                           autocomplete="tel" data-label="Phone number" required>
+                    <label for="phone">Phone number</label>
+                </div>
+                <small class="field-error" aria-live="polite"></small>
+            </div>
+
+            <div class="field" style="--i:5">
+                <div class="input-wrap has-toggle">
+                    <input type="password" id="password" name="password" placeholder=" "
+                           autocomplete="new-password" data-label="Password" minlength="8"
+                           data-strong data-strength="password-strength" required>
+                    <label for="password">Password</label>
+                    <button type="button" class="toggle-password" data-target="password"
+                            aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+                <div class="strength" id="password-strength">
+                    <div class="strength-bar"><span></span></div>
+                    <small class="strength-text">Use 8+ characters with letters, numbers &amp; symbols</small>
+                </div>
+                <small class="field-error" aria-live="polite"></small>
+            </div>
+
+            <div class="field" style="--i:6">
+                <div class="input-wrap has-toggle">
+                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder=" "
+                           autocomplete="new-password" data-label="Confirm password"
+                           data-match="password" required>
+                    <label for="password_confirmation">Confirm password</label>
+                    <button type="button" class="toggle-password" data-target="password_confirmation"
+                            aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+                <small class="field-error" aria-live="polite"></small>
+            </div>
+
+            <div class="field form-options" style="--i:7">
+                <label class="checkbox">
+                    <input type="checkbox" id="terms" name="terms" value="1"
+                           data-required="You must accept the terms to continue" required>
+                    <span>I agree to the <a href="terms.html">Terms</a> &amp; <a href="privacy.html">Privacy Policy</a></span>
+                </label>
+                <small class="field-error" aria-live="polite" style="width:100%"></small>
+            </div>
+
+            <button type="submit" class="btn" style="--i:8">Create account</button>
+        </form>
+
+        <p class="auth-footer" style="--i:9">
+            Already have an account? <a href="login.html">Log in</a>
+        </p>
+    </main>
+
+    <script src="../js/api.js"></script>
+</body>
+</html>

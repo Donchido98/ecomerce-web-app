@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — MiniShop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ====================================================================
+       SIDEBAR
+       ==================================================================== -->
+  <aside class="sidebar">
+    <a href="../index.html" class="logo">
+      <span class="logo-mark">M</span>
+      MiniShop
+    </a>
+
+    <p class="side-label">Account</p>
+    <nav class="side-nav">
+      <a href="#" class="is-active" data-tab="overview">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        Overview
+      </a>
+      <a href="#" data-tab="orders">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-1 16H6L5 4Z"/><path d="M9 8h6"/></svg>
+        Orders
+        <span class="count">4</span>
+      </a>
+      <a href="#" data-tab="cart">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 11.2A2 2 0 0 1 14.8 20H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        Cart
+        <span class="count">3</span>
+      </a>
+      <a href="#" data-tab="profile">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        Profile
+      </a>
+    </nav>
+
+    <p class="side-label">Shop</p>
+    <nav class="side-nav">
+      <a href="../index.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1 11H5L4 9Z"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9"/></svg>
+        Continue shopping
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-card">
+        <h4>Free delivery unlocked</h4>
+        <p>Your cart is above &#8358;150,000, so delivery on this order is on us.</p>
+        <a href="../index.html" class="btn btn-accent btn-sm btn-block">Add more items</a>
+      </div>
+
+      <nav class="side-nav">
+        <a href="../auth/login.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M9 16l-4-4 4-4"/><path d="M5 12h9"/></svg>
+          Sign out
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- ====================================================================
+       MAIN
+       ==================================================================== -->
+  <div class="main">
+
+    <header class="topbar">
+      <div>
+        <div class="crumb">Account</div>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+
+      <div class="topbar-right">
+        <a href="../index.html" class="btn btn-outline btn-sm">View store</a>
+        <span class="avatar">NN</span>
+      </div>
+    </header>
+
+    <div class="page">
+
+      <nav class="tabs" id="tabs">
+        <button class="tab is-active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="orders">Orders</button>
+        <button class="tab" data-tab="cart">Cart</button>
+        <button class="tab" data-tab="profile">Profile</button>
+      </nav>
+
+      <!-- ================= OVERVIEW ================= -->
+      <section class="tab-panel is-active" id="panel-overview">
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="icon a">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-1 16H6L5 4Z"/><path d="M9 8h6"/></svg>
+            </span>
+            <div class="label">Total orders</div>
+            <div class="value">4</div>
+            <div class="delta">+1 this month</div>
+          </div>
+
+          <div class="stat">
+            <span class="icon b">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.6 7 7.5s2.2 2.8 5 3.4 5 1.5 5 3.4-2.2 3-5 3-5-1.1-5-3"/></svg>
+            </span>
+            <div class="label">Total spent</div>
+            <div class="value">&#8358;712k</div>
+            <div class="delta">+&#8358;189,000 this month</div>
+          </div>
+
+          <div class="stat">
+            <span class="icon c">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+            </span>
+            <div class="label">In transit</div>
+            <div class="value">1</div>
+            <div class="delta">Arriving Tue, 27 Oct</div>
+          </div>
+
+          <div class="stat">
+            <span class="icon d">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 11.2A2 2 0 0 1 14.8 20H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+            </span>
+            <div class="label">Items in cart</div>
+            <div class="value">3</div>
+            <div class="delta">Worth &#8358;343,500</div>
+          </div>
+        </div>
+
+        <div class="split">
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Recent orders</h3>
+                <p>Your last four orders and where they are.</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-goto="orders">View all</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Status</th>
+                    <th style="text-align:right">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="ref">MS-7C41A9E2</td>
+                    <td class="muted">22 Oct 2026</td>
+                    <td class="muted">2 items</td>
+                    <td><span class="badge badge-amber">Processing</span></td>
+                    <td class="num">&#8358;331,000</td>
+                  </tr>
+                  <tr>
+                    <td class="ref">MS-5B19D7F0</td>
+                    <td class="muted">11 Oct 2026</td>
+                    <td class="muted">1 item</td>
+                    <td><span class="badge badge-accent">In transit</span></td>
+                    <td class="num">&#8358;97,000</td>
+                  </tr>
+                  <tr>
+                    <td class="ref">MS-2A88C410</td>
+                    <td class="muted">28 Sep 2026</td>
+                    <td class="muted">3 items</td>
+                    <td><span class="badge badge-forest">Delivered</span></td>
+                    <td class="num">&#8358;196,500</td>
+                  </tr>
+                  <tr>
+                    <td class="ref">MS-9F02E6B3</td>
+                    <td class="muted">14 Sep 2026</td>
+                    <td class="muted">1 item</td>
+                    <td><span class="badge badge-forest">Delivered</span></td>
+                    <td class="num">&#8358;88,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Latest delivery</h3>
+                <p>MS-5B19D7F0</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul class="timeline">
+                <li class="done">
+                  <h4>Order placed</h4>
+                  <p>11 Oct, 9:42 AM</p>
+                </li>
+                <li class="done">
+                  <h4>Payment confirmed</h4>
+                  <p>11 Oct, 9:44 AM</p>
+                </li>
+                <li class="done">
+                  <h4>Packed and dispatched</h4>
+                  <p>12 Oct, 2:10 PM · Lagos hub</p>
+                </li>
+                <li class="current">
+                  <h4>In transit</h4>
+                  <p>Out for regional delivery to Aba</p>
+                </li>
+                <li>
+                  <h4>Delivered</h4>
+                  <p>Expected Tue, 27 Oct</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= ORDERS ================= -->
+      <section class="tab-panel" id="panel-orders">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Order history</h3>
+              <p>Everything you have bought from MiniShop.</p>
+            </div>
+            <select class="select">
+              <option>All statuses</option>
+              <option>Processing</option>
+              <option>In transit</option>
+              <option>Delivered</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ref">MS-7C41A9E2</td>
+                  <td class="muted">22 Oct 2026</td>
+                  <td class="muted">Aurora Headphones, Terra Mug</td>
+                  <td><span class="badge badge-amber">Processing</span></td>
+                  <td class="num">&#8358;331,000</td>
+                  <td style="text-align:right"><button class="btn btn-outline btn-sm">Details</button></td>
+                </tr>
+                <tr>
+                  <td class="ref">MS-5B19D7F0</td>
+                  <td class="muted">11 Oct 2026</td>
+                  <td class="muted">Atlas Everyday Backpack</td>
+                  <td><span class="badge badge-accent">In transit</span></td>
+                  <td class="num">&#8358;97,000</td>
+                  <td style="text-align:right"><button class="btn btn-outline btn-sm">Track</button></td>
+                </tr>
+                <tr>
+                  <td class="ref">MS-2A88C410</td>
+                  <td class="muted">28 Sep 2026</td>
+                  <td class="muted">Lumen Lamp, Orbit Mouse, Flux Mat</td>
+                  <td><span class="badge badge-forest">Delivered</span></td>
+                  <td class="num">&#8358;196,500</td>
+                  <td style="text-align:right"><button class="btn btn-outline btn-sm">Reorder</button></td>
+                </tr>
+                <tr>
+                  <td class="ref">MS-9F02E6B3</td>
+                  <td class="muted">14 Sep 2026</td>
+                  <td class="muted">Pulse Pro Earbuds</td>
+                  <td><span class="badge badge-forest">Delivered</span></td>
+                  <td class="num">&#8358;88,000</td>
+                  <td style="text-align:right"><button class="btn btn-outline btn-sm">Reorder</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CART ================= -->
+      <section class="tab-panel" id="panel-cart">
+        <div class="split">
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Items in your cart</h3>
+                <p>Three items, ready to check out.</p>
+              </div>
+              <a href="../index.html" class="btn btn-ghost btn-sm">Keep shopping</a>
+            </div>
+
+            <div class="panel-body">
+              <div class="mini-list">
+
+                <div class="cart-line" style="border-bottom:1px solid var(--line-soft)">
+                  <div class="cart-thumb tint-1">AW</div>
+                  <div>
+                    <h4>Aurora Wireless Headphones</h4>
+                    <div class="unit">&#8358;189,000 each</div>
+                    <div class="qty">
+                      <button aria-label="Decrease quantity">&minus;</button>
+                      <span>1</span>
+                      <button aria-label="Increase quantity">+</button>
+                    </div>
+                  </div>
+                  <div class="cart-line-right">
+                    <span class="line-total">&#8358;189,000</span>
+                    <button class="remove">Remove</button>
+                  </div>
+                </div>
+
+                <div class="cart-line" style="border-bottom:1px solid var(--line-soft)">
+                  <div class="cart-thumb tint-4">KM</div>
+                  <div>
+                    <h4>Kinetic Mechanical Keyboard</h4>
+                    <div class="unit">&#8358;142,000 each</div>
+                    <div class="qty">
+                      <button aria-label="Decrease quantity">&minus;</button>
+                      <span>1</span>
+                      <button aria-label="Increase quantity">+</button>
+                    </div>
+                  </div>
+                  <div class="cart-line-right">
+                    <span class="line-total">&#8358;142,000</span>
+                    <button class="remove">Remove</button>
+                  </div>
+                </div>
+
+                <div class="cart-line" style="border-bottom:0">
+                  <div class="cart-thumb tint-3">TM</div>
+                  <div>
+                    <h4>Terra Ceramic Mug</h4>
+                    <div class="unit">&#8358;12,500 each</div>
+                    <div class="qty">
+                      <button aria-label="Decrease quantity">&minus;</button>
+                      <span>1</span>
+                      <button aria-label="Increase quantity">+</button>
+                    </div>
+                  </div>
+                  <div class="cart-line-right">
+                    <span class="line-total">&#8358;12,500</span>
+                    <button class="remove">Remove</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h3>Order summary</h3></div></div>
+            <div class="panel-body">
+              <div class="summary-row"><span>Subtotal</span><span>&#8358;343,500</span></div>
+              <div class="summary-row"><span>Delivery</span><span>Free</span></div>
+              <div class="summary-row"><span>VAT (incl.)</span><span>&#8358;23,982</span></div>
+              <div class="summary-row total"><span>Total</span><span>&#8358;343,500</span></div>
+
+              <button class="btn btn-accent btn-block btn-lg" style="margin-top:18px">Place order</button>
+              <p class="drawer-note">Delivery to Aba, Abia State · 2–4 working days</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= PROFILE ================= -->
+      <section class="tab-panel" id="panel-profile">
+        <div class="split">
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Personal details</h3>
+                <p>Used on your invoices and delivery notes.</p>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <form>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" value="Nnamdi Nmeribe">
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" placeholder="080 0000 0000">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email address</label>
+                  <input type="email" id="email" value="nnamdi@example.com" readonly>
+                  <p class="field-hint">Your email is the account identifier and cannot be changed here.</p>
+                </div>
+
+                <div class="field">
+                  <label for="address">Delivery address</label>
+                  <textarea id="address" placeholder="Street, city, state"></textarea>
+                </div>
+
+                <button type="button" class="btn btn-primary">Save changes</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Account</h3>
+                <p>Member since September 2026.</p>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <div class="mini-list">
+                <div class="mini-item">
+                  <div class="mini-thumb tint-6">&#9733;</div>
+                  <div>
+                    <h4>Loyalty tier</h4>
+                    <div class="muted">Silver — 2 orders to Gold</div>
+                  </div>
+                </div>
+                <div class="mini-item">
+                  <div class="mini-thumb tint-3">&#9993;</div>
+                  <div>
+                    <h4>Email notifications</h4>
+                    <div class="muted">Order updates only</div>
+                  </div>
+                </div>
+                <div class="mini-item">
+                  <div class="mini-thumb tint-5">&#128274;</div>
+                  <div>
+                    <h4>Password</h4>
+                    <div class="muted">Last changed 14 Sep 2026</div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-outline btn-block" style="margin-top:20px">Change password</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     UI SCRIPT (presentation only — API wiring comes later in js/api.js)
+     ====================================================================== -->
+<script>
+(function () {
+  var title  = document.getElementById('pageTitle');
+  var labels = { overview: 'Overview', orders: 'Orders', cart: 'Cart', profile: 'Profile' };
+
+  function show(name) {
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('is-active'); });
+    document.getElementById('panel-' + name).classList.add('is-active');
+
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.classList.toggle('is-active', t.dataset.tab === name);
+    });
+    document.querySelectorAll('.side-nav a[data-tab]').forEach(function (a) {
+      a.classList.toggle('is-active', a.dataset.tab === name);
+    });
+
+    title.textContent = labels[name];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var tab = e.target.closest('.tab');
+    if (tab) show(tab.dataset.tab);
+  });
+
+  document.querySelectorAll('.side-nav a[data-tab]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.tab); });
+  });
+
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.goto); });
+  });
+
+  // Quantity steppers + remove
+  document.querySelectorAll('.qty').forEach(function (group) {
+    var minus = group.children[0], value = group.children[1], plus = group.children[2];
+    minus.addEventListener('click', function () {
+      var n = parseInt(value.textContent, 10);
+      if (n > 1) value.textContent = n - 1;
+    });
+    plus.addEventListener('click', function () {
+      value.textContent = parseInt(value.textContent, 10) + 1;
+    });
+  });
+
+  document.querySelectorAll('.remove').forEach(function (btn) {
+    btn.addEventListener('click', function () { btn.closest('.cart-line').remove(); });
+  });
+})();
+</script>
+
+</body>
+</html>

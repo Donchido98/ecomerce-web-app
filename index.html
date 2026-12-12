@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniShop | Considered tech for everyday work</title>
+<meta name="description" content="A small, carefully picked catalogue of audio, computing and desk gear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+<!-- ======================================================================
+     HEADER
+     ====================================================================== -->
+<header class="site-header">
+  <div class="announce">
+    Free delivery on orders above <strong>&#8358;150,000</strong> &mdash; nationwide, 2&ndash;4 working days.
+  </div>
+
+  <div class="shell header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">M</span>
+      MiniShop
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html" class="is-active">Shop</a>
+      <a href="#catalogue">New in</a>
+      <a href="#catalogue">Deals</a>
+      <a href="#value">Support</a>
+    </nav>
+
+    <div class="header-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <label class="visually-hidden" for="search">Search products</label>
+      <input type="search" id="search" placeholder="Search headphones, keyboards, desks…">
+    </div>
+
+    <div class="header-actions">
+      <a href="user/dashboard.html" class="icon-btn" aria-label="Your account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+        </svg>
+      </a>
+
+      <button class="icon-btn" id="openCart" aria-label="Open cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1.2 11.2A2 2 0 0 1 14.8 20H9.2a2 2 0 0 1-2-1.8L6 7Z"></path>
+          <path d="M9 7a3 3 0 0 1 6 0"></path>
+        </svg>
+        <span class="cart-count" id="cartCount">3</span>
+      </button>
+
+      <a href="auth/login.html" class="btn btn-primary btn-sm">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================================================
+     HERO
+     ====================================================================== -->
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Autumn collection · 2026</span>
+      <h1>Tools that make the <em>working day</em> quieter.</h1>
+      <p>
+        Twelve things we actually use. Audio, computing and desk gear chosen for how
+        they hold up over years, not how they look in a spec sheet.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#catalogue" class="btn btn-accent btn-lg">Browse the catalogue</a>
+        <a href="auth/register.html" class="btn btn-outline btn-lg">Create an account</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><strong>12</strong><span>Products in stock</span></div>
+        <div><strong>4.6</strong><span>Average rating</span></div>
+        <div><strong>2–4</strong><span>Days to deliver</span></div>
+      </div>
+    </div>
+
+    <aside class="hero-visual">
+      <span class="eyebrow">Featured</span>
+      <div>
+        <h3>Aurora Wireless Headphones</h3>
+        <p>Forty hours of battery, adaptive noise cancelling, and cups you can wear all afternoon.</p>
+        <a href="#catalogue" class="btn btn-accent">&#8358;189,000 — View</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================================================================
+     CATALOGUE
+     ====================================================================== -->
+<main class="catalogue shell" id="catalogue">
+
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">The catalogue</span>
+      <h2>Everything we stock</h2>
+      <p>Filter by category, or sort to find the price that fits.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="chips" id="chips">
+      <button class="chip is-active" data-category="all">All</button>
+      <button class="chip" data-category="Audio">Audio</button>
+      <button class="chip" data-category="Computing">Computing</button>
+      <button class="chip" data-category="Accessories">Accessories</button>
+      <button class="chip" data-category="Home Office">Home Office</button>
+    </div>
+
+    <div class="toolbar-right">
+      <span class="result-count" id="resultCount">12 products</span>
+      <label class="visually-hidden" for="sort">Sort products</label>
+      <select class="select" id="sort">
+        <option value="popular">Most popular</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name: A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Product grid. Each card is the markup api.js will render dynamically later. -->
+  <div class="product-grid" id="productGrid">
+
+    <article class="product-card" data-category="Audio" data-price="189000" data-name="Aurora Wireless Headphones">
+      <div class="product-media tint-1">
+        <span class="product-badge">Best seller</span>
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        AW
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Audio</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.8
+          </span>
+        </div>
+        <h3>Aurora Wireless Headphones</h3>
+        <p>Over-ear ANC headphones with 40-hour battery life and plush memory-foam cups.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;189,000</div>
+            <div class="stock-note">24 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Audio" data-price="86500" data-name="Pulse Pro Earbuds">
+      <div class="product-media tint-2">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        PP
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Audio</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.6
+          </span>
+        </div>
+        <h3>Pulse Pro Earbuds</h3>
+        <p>Compact true-wireless earbuds with adaptive transparency and a wireless charging case.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;86,500</div>
+            <div class="stock-note">60 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Accessories" data-price="24000" data-name="Nimbus 14 Laptop Sleeve">
+      <div class="product-media tint-3">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        NL
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Accessories</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.4
+          </span>
+        </div>
+        <h3>Nimbus 14 Laptop Sleeve</h3>
+        <p>Water-resistant felt sleeve with a magnetic flap and a hidden document pocket.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;24,000</div>
+            <div class="stock-note">85 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Computing" data-price="142000" data-name="Kinetic Mechanical Keyboard">
+      <div class="product-media tint-4">
+        <span class="product-badge">New</span>
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        KM
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Computing</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.9
+          </span>
+        </div>
+        <h3>Kinetic Mechanical Keyboard</h3>
+        <p>Hot-swappable 75% keyboard with gasket mount, PBT caps and per-key lighting.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;142,000</div>
+            <div class="stock-note low">Only 18 left</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Computing" data-price="48500" data-name="Orbit Ergonomic Mouse">
+      <div class="product-media tint-5">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        OE
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Computing</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.3
+          </span>
+        </div>
+        <h3>Orbit Ergonomic Mouse</h3>
+        <p>Vertical sculpted mouse with silent clicks and a rechargeable 90-day battery.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;48,500</div>
+            <div class="stock-note">42 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Home Office" data-price="56000" data-name="Lumen Desk Lamp">
+      <div class="product-media tint-6">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        LD
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Home Office</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.5
+          </span>
+        </div>
+        <h3>Lumen Desk Lamp</h3>
+        <p>Dimmable LED lamp with five colour temperatures and a USB-C charging base.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;56,000</div>
+            <div class="stock-note">31 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Computing" data-price="395000" data-name="Vertex 4K Monitor 27&quot;">
+      <div class="product-media tint-7">
+        <span class="product-badge">Limited</span>
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        VM
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Computing</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.7
+          </span>
+        </div>
+        <h3>Vertex 4K Monitor 27&quot;</h3>
+        <p>27-inch IPS panel, 99% sRGB, USB-C 65W power delivery and a height-adjustable stand.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;395,000</div>
+            <div class="stock-note low">Only 9 left</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Accessories" data-price="52000" data-name="Cobalt Power Bank 20K">
+      <div class="product-media tint-8">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        CP
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Accessories</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.6
+          </span>
+        </div>
+        <h3>Cobalt Power Bank 20K</h3>
+        <p>20,000mAh bank with 65W PD output, able to charge a laptop and a phone at once.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;52,000</div>
+            <div class="stock-note">73 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Home Office" data-price="12500" data-name="Terra Ceramic Mug">
+      <div class="product-media tint-3">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        TM
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Home Office</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.2
+          </span>
+        </div>
+        <h3>Terra Ceramic Mug</h3>
+        <p>Hand-glazed 350ml stoneware mug, dishwasher and microwave safe.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;12,500</div>
+            <div class="stock-note">120 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Accessories" data-price="97000" data-name="Atlas Everyday Backpack">
+      <div class="product-media tint-1">
+        <span class="product-badge">Best seller</span>
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        AB
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Accessories</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.7
+          </span>
+        </div>
+        <h3>Atlas Everyday Backpack</h3>
+        <p>22L commuter backpack with a padded laptop bay and a weatherproof roll top.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;97,000</div>
+            <div class="stock-note">27 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Audio" data-price="74000" data-name="Echo Smart Speaker">
+      <div class="product-media tint-4">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        ES
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Audio</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.1
+          </span>
+        </div>
+        <h3>Echo Smart Speaker</h3>
+        <p>Room-filling 360-degree sound with multi-room sync and voice assistant support.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;74,000</div>
+            <div class="stock-note">38 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="Home Office" data-price="38000" data-name="Flux Standing Desk Mat">
+      <div class="product-media tint-6">
+        <button class="wishlist" aria-label="Save for later">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8c0 4.8-7 9.2-7 9.2Z"/></svg>
+        </button>
+        FM
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <span>Home Office</span>
+          <span class="rating">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8L12 3Z"/></svg>
+            4.4
+          </span>
+        </div>
+        <h3>Flux Standing Desk Mat</h3>
+        <p>Anti-fatigue cushioned mat with a contoured surface and a non-slip base.</p>
+        <div class="product-foot">
+          <div>
+            <div class="price">&#8358;38,000</div>
+            <div class="stock-note">44 in stock</div>
+          </div>
+          <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- ======================================================================
+     VALUE STRIP
+     ====================================================================== -->
+<section class="value-strip" id="value">
+  <div class="shell value-grid">
+    <div class="value-item">
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+      </span>
+      <div>
+        <h4>Nationwide delivery</h4>
+        <p>Two to four working days, with tracking from the moment it leaves us.</p>
+      </div>
+    </div>
+
+    <div class="value-item">
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7.4 7 9 4-1.6 7-5 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.5-3.6"/></svg>
+      </span>
+      <div>
+        <h4>Two-year warranty</h4>
+        <p>Every item is covered, and repairs are handled locally rather than shipped out.</p>
+      </div>
+    </div>
+
+    <div class="value-item">
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3.3 6.9L3 21"/><path d="M12 7v5l3.2 2"/></svg>
+      </span>
+      <div>
+        <h4>30-day returns</h4>
+        <p>Use it for a month. If it does not suit how you work, send it back.</p>
+      </div>
+    </div>
+
+    <div class="value-item">
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H8l-4 3V6Z"/><path d="M9 11h6"/></svg>
+      </span>
+      <div>
+        <h4>Talk to a person</h4>
+        <p>Support answers in hours, not days, and reads the whole thread first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     FOOTER
+     ====================================================================== -->
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span class="logo-mark">M</span> MiniShop</div>
+        <p>A small catalogue of audio, computing and desk gear, chosen for how it holds up over years of daily use.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="#catalogue">All products</a>
+        <a href="#catalogue">Audio</a>
+        <a href="#catalogue">Computing</a>
+        <a href="#catalogue">Home office</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Account</h5>
+        <a href="auth/login.html">Sign in</a>
+        <a href="auth/register.html">Create account</a>
+        <a href="user/dashboard.html">Dashboard</a>
+        <a href="user/dashboard.html">Order history</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Help</h5>
+        <a href="#value">Delivery</a>
+        <a href="#value">Returns</a>
+        <a href="#value">Warranty</a>
+        <a href="#value">Contact us</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 MiniShop. Built as a student project.</span>
+      <span>Aba, Abia State &middot; Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================================================================
+     CART DRAWER
+     ====================================================================== -->
+<div class="drawer-backdrop" id="backdrop"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Close cart">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+
+    <div class="cart-line">
+      <div class="cart-thumb tint-1">AW</div>
+      <div>
+        <h4>Aurora Wireless Headphones</h4>
+        <div class="unit">&#8358;189,000 each</div>
+        <div class="qty">
+          <button aria-label="Decrease quantity">&minus;</button>
+          <span>1</span>
+          <button aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="cart-line-right">
+        <span class="line-total">&#8358;189,000</span>
+        <button class="remove">Remove</button>
+      </div>
+    </div>
+
+    <div class="cart-line">
+      <div class="cart-thumb tint-4">KM</div>
+      <div>
+        <h4>Kinetic Mechanical Keyboard</h4>
+        <div class="unit">&#8358;142,000 each</div>
+        <div class="qty">
+          <button aria-label="Decrease quantity">&minus;</button>
+          <span>1</span>
+          <button aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="cart-line-right">
+        <span class="line-total">&#8358;142,000</span>
+        <button class="remove">Remove</button>
+      </div>
+    </div>
+
+    <div class="cart-line">
+      <div class="cart-thumb tint-3">TM</div>
+      <div>
+        <h4>Terra Ceramic Mug</h4>
+        <div class="unit">&#8358;12,500 each</div>
+        <div class="qty">
+          <button aria-label="Decrease quantity">&minus;</button>
+          <span>1</span>
+          <button aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="cart-line-right">
+        <span class="line-total">&#8358;12,500</span>
+        <button class="remove">Remove</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="drawer-foot">
+    <div class="summary-row"><span>Subtotal</span><span>&#8358;343,500</span></div>
+    <div class="summary-row"><span>Delivery</span><span>Free</span></div>
+    <div class="summary-row total"><span>Total</span><span>&#8358;343,500</span></div>
+    <a href="auth/login.html" class="btn btn-accent btn-block btn-lg">Checkout</a>
+    <p class="drawer-note">Sign in to complete your order.</p>
+  </div>
+</aside>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- ======================================================================
+     UI SCRIPT (presentation only — API wiring comes later in js/api.js)
+     ====================================================================== -->
+<script>
+(function () {
+  // ---- Cart drawer -------------------------------------------------------
+  var drawer   = document.getElementById('cartDrawer');
+  var backdrop = document.getElementById('backdrop');
+
+  function openCart()  { drawer.classList.add('is-open');    backdrop.classList.add('is-open');    document.body.style.overflow = 'hidden'; }
+  function closeCart() { drawer.classList.remove('is-open'); backdrop.classList.remove('is-open'); document.body.style.overflow = ''; }
+
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  backdrop.addEventListener('click', closeCart);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
+
+  // ---- Toast -------------------------------------------------------------
+  var stack = document.getElementById('toastStack');
+  function toast(message) {
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = message;
+    stack.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2600);
+  }
+
+  // ---- Add to cart (visual only for now) ---------------------------------
+  document.querySelectorAll('.add-to-cart').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.product-card');
+      var badge = document.getElementById('cartCount');
+      badge.textContent = parseInt(badge.textContent, 10) + 1;
+      toast(card.dataset.name + ' added to cart');
+    });
+  });
+
+  // ---- Category filter ---------------------------------------------------
+  var grid  = document.getElementById('productGrid');
+  var cards = Array.prototype.slice.call(grid.children);
+  var count = document.getElementById('resultCount');
+
+  function updateCount() {
+    var shown = cards.filter(function (c) { return c.style.display !== 'none'; }).length;
+    count.textContent = shown + (shown === 1 ? ' product' : ' products');
+  }
+
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+
+    document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+    chip.classList.add('is-active');
+
+    var category = chip.dataset.category;
+    cards.forEach(function (card) {
+      card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
+    });
+    updateCount();
+  });
+
+  // ---- Sort --------------------------------------------------------------
+  document.getElementById('sort').addEventListener('change', function (e) {
+    var mode = e.target.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      var pa = Number(a.dataset.price), pb = Number(b.dataset.price);
+      if (mode === 'price-asc')  return pa - pb;
+      if (mode === 'price-desc') return pb - pa;
+      if (mode === 'name')       return a.dataset.name.localeCompare(b.dataset.name);
+      return 0;
+    });
+    sorted.forEach(function (card) { grid.appendChild(card); });
+  });
+
+  // ---- Search ------------------------------------------------------------
+  document.getElementById('search').addEventListener('input', function (e) {
+    var term = e.target.value.trim().toLowerCase();
+    cards.forEach(function (card) {
+      var haystack = (card.dataset.name + ' ' + card.dataset.category).toLowerCase();
+      card.style.display = haystack.indexOf(term) > -1 ? '' : 'none';
+    });
+    updateCount();
+  });
+
+  // ---- Quantity steppers in the drawer -----------------------------------
+  document.querySelectorAll('.qty').forEach(function (group) {
+    var minus = group.children[0], value = group.children[1], plus = group.children[2];
+    minus.addEventListener('click', function () {
+      var n = parseInt(value.textContent, 10);
+      if (n > 1) value.textContent = n - 1;
+    });
+    plus.addEventListener('click', function () {
+      value.textContent = parseInt(value.textContent, 10) + 1;
+    });
+  });
+
+  document.querySelectorAll('.remove').forEach(function (btn) {
+    btn.addEventListener('click', function () { btn.closest('.cart-line').remove(); });
+  });
+})();
+</script>
+
+</body>
+</html>
